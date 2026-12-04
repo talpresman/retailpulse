@@ -1,0 +1,11 @@
+.env
+__pycache__/
+lib/
+.DS_Store
+.crewai/
+
+# RetailPulse
+.venv/
+data/
+outputs/*.csv
+*.pyc
