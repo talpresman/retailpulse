@@ -1,0 +1,36 @@
+{
+  "rows_in": 1067371,
+  "rows_out": 779425,
+  "rows_removed_total": 287946,
+  "steps": [
+    {
+      "step": "missing Customer ID",
+      "rows_removed": 243007,
+      "rows_left": 824364
+    },
+    {
+      "step": "cancelled invoice (starts with C)",
+      "rows_removed": 18744,
+      "rows_left": 805620
+    },
+    {
+      "step": "Quantity <= 0",
+      "rows_removed": 0,
+      "rows_left": 805620
+    },
+    {
+      "step": "Price <= 0",
+      "rows_removed": 71,
+      "rows_left": 805549
+    },
+    {
+      "step": "exact duplicate row",
+      "rows_removed": 26124,
+      "rows_left": 779425
+    }
+  ],
+  "customers": 5878,
+  "invoices": 36969,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00"
+}

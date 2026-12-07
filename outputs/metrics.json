@@ -1,0 +1,27 @@
+{
+  "model": "LogisticRegression",
+  "roc_auc": 0.7901,
+  "f1": 0.7808,
+  "precision": 0.741,
+  "recall": 0.825,
+  "accuracy": 0.7367,
+  "confusion_matrix": {
+    "tn": 283,
+    "fp": 173,
+    "fn": 105,
+    "tp": 495
+  },
+  "n_train": 4222,
+  "n_test": 1056,
+  "churn_rate_train": 0.5677,
+  "churn_rate_test": 0.5682,
+  "threshold": 0.5,
+  "feature_columns": [
+    "recency_days",
+    "frequency",
+    "monetary",
+    "tenure_days",
+    "avg_order_value"
+  ],
+  "random_state": 42
+}

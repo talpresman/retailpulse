@@ -50,7 +50,7 @@ A failed check stops the run with a clear log message and no crash (use `@router
    - Label = 1 if the customer made no purchase in the 90 days after the cutoff, otherwise 0.
    - The cutoff must be at least 90 days before the end of the data, and only customers active before the cutoff are included.
    - Document all of this in `dataset_contract.json` and `model_card.md`.
-2. **Order of work:** first get the Flow running end-to-end with a simple model (Logistic Regression only). Only after that, improve the models and the app. Deployment (Streamlit Cloud) and Supabase only if time remains.
+2. **Order of work:** first get the Flow running end-to-end with a simple model (Logistic Regression only). Only after that, improve the models and the app. Deployment (Streamlit Cloud) and Supabase are cancelled (decided 5.12).
 
 ## Engineering rules
 - All computation runs in Python tools (pandas/sklearn), never "in the LLM's head". Tools write data to files and return short text summaries.
@@ -62,13 +62,13 @@ A failed check stops the run with a clear log message and no crash (use `@router
 ## Stages and dates
 | Stage | What | When |
 |---|---|---|
-| 0 | Setup: Python 3.10–3.13, uv, crewai CLI, `crewai create flow retailpulse`, git repo and GitHub, `.gitignore` (data/, .env, logs as needed), dataset in `data/`, `.env` | 29.11 |
-| 1 | End-to-end skeleton: both crews with simple tools, LR only, both checks. One command produces every output file | 29–30.11 |
-| 2 | Full Crew 1: cleaning summary, EDA report, insights, contract including the cutoff | 30.11 |
-| 3 | Full Crew 2: RFM before the cutoff, 90-day label, LR vs RF, metrics, evaluation report, model card | 1.12 |
-| 4 | Streamlit app: insights and EDA, model comparison, churn prediction by Customer ID | 2–3.12 |
-| 5 | README, cleanup, presentation and demo video | by 4.12 |
-| 6 | Optional: Streamlit Cloud + Supabase | if time remains |
+| 0 | Setup: Python 3.10–3.13, uv, crewai CLI, `crewai create flow retailpulse`, git repo and GitHub, `.gitignore` (data/, .env, logs as needed), dataset in `data/`, `.env` | done (5.12) |
+| 1 | End-to-end skeleton: both crews with simple tools, LR only, both checks. One command produces every output file | 5.12 |
+| 2 | Full Crew 1: cleaning summary, EDA report, insights, contract including the cutoff | 6.12 |
+| 3 | Full Crew 2: RFM before the cutoff, 90-day label, LR vs RF, metrics, evaluation report, model card | 6.12 |
+| 4 | Streamlit app: insights and EDA, model comparison, churn prediction by Customer ID | 7.12 |
+| 5 | README, cleanup, presentation and demo video | 8.12 |
+| ~~6~~ | ~~Optional: Streamlit Cloud + Supabase~~ | cancelled |
 
 Presentation day: 9.12.
 
