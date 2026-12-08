@@ -75,3 +75,175 @@ The customer base is heavily concentrated:
 Churn is defined based on a cutoff date of September 9, 2011, with a 90-day window leading up to December 8, 2011. Customers who have not made a purchase during this period are considered at risk of churning. 
 
 Given the revenue concentration, particular attention should be directed towards the top customers, especially those in the top 20% who contribute significantly to revenue. Monitoring their purchasing behavior and engagement can help identify potential churn risks early, allowing for targeted retention strategies."
+2026-12-08 18:50:02: task_name="cleaning_task", task="Run the clean_data tool once. It loads the raw data, removes rows with a missing Customer ID, cancelled invoices, Quantity <= 0, Price <= 0 and exact duplicates, and saves clean_data.csv. Do not compute anything yourself.
+", agent="Data Engineer
+", status="started"
+2026-12-08 18:50:30: task_name="cleaning_task", task="Run the clean_data tool once. It loads the raw data, removes rows with a missing Customer ID, cancelled invoices, Quantity <= 0, Price <= 0 and exact duplicates, and saves clean_data.csv. Do not compute anything yourself.
+", agent="Data Engineer
+", status="completed", output="The tool's summary is as follows:
+
+- Cleaned data saved to clean_data.csv.
+- Rows in: 1,067,371
+- Rows out: 779,425
+- Rows removed by each step:
+  - Missing Customer ID: removed 243,007
+  - Cancelled invoice (starts with C): removed 18,744
+  - Quantity <= 0: removed 0
+  - Price <= 0: removed 71
+  - Exact duplicate row: removed 26,124
+- Customers: 5,878
+- Invoices: 36,969
+- Dates: 2009-12-01 07:45:00 to 2011-12-09 12:50:00."
+2026-12-08 18:50:31: task_name="eda_task", task="Run the make_eda_report tool once. It builds eda_report.html from clean_data.csv. Remember that the last month (December 2011) is partial.
+", agent="EDA Analyst
+", status="started"
+2026-12-08 18:50:47: task_name="eda_task", task="Run the make_eda_report tool once. It builds eda_report.html from clean_data.csv. Remember that the last month (December 2011) is partial.
+", agent="EDA Analyst
+", status="completed", output="Here are the main findings from the exploratory data analysis report:
+
+- **Monthly Revenue**: The peak month was November 2010 with revenue of £1.2M. Revenue tends to rise every autumn (September to November) in anticipation of Christmas. Note that the last month (December 2011) is partial, so the observed drop is not indicative of a real trend.
+  
+- **Top Products**: The top product is the REGENCY CAKESTAND 3 TIER, generating £278K in revenue. It's important to note that postage and manual adjustment lines, totaling £306K, were excluded from this chart.
+
+- **Top Countries**: The UK accounts for 83% of total revenue, which overshadows the contributions from other countries.
+
+- **Top Countries Without the UK**: When excluding the UK, the export markets become more apparent, revealing the contributions from other countries.
+
+- **Revenue Concentration**: The top 10% of customers contribute to 64% of total revenue, while the top 20% account for 77%."
+2026-12-08 18:50:47: task_name="insights_task", task="1. Run write_dataset_contract once to save dataset_contract.json (it includes the
+   churn cutoff 2011-09-09 and the 90-day window).
+2. Run read_analysis_summary once to get the real numbers. 3. Write business insights for a store manager who wants to know which customers
+   are likely to churn. Use only numbers from the tools.
+", agent="Business Analyst
+", status="started"
+2026-12-08 18:51:04: task_name="insights_task", task="1. Run write_dataset_contract once to save dataset_contract.json (it includes the
+   churn cutoff 2011-09-09 and the 90-day window).
+2. Run read_analysis_summary once to get the real numbers. 3. Write business insights for a store manager who wants to know which customers
+   are likely to churn. Use only numbers from the tools.
+", agent="Business Analyst
+", status="completed", output="# Business insights
+
+## Data quality
+The cleaning process resulted in a significant reduction of the dataset, with a total of 287,946 rows removed from the original 1,067,371. The main reasons for removal were:
+- **Missing Customer ID**: 243,007 rows were eliminated due to the absence of a customer identifier.
+- **Cancelled invoices**: 18,744 rows were removed as they were marked with a 'C' at the beginning.
+- **Price issues**: 71 rows were removed due to prices being less than or equal to zero.
+- **Duplicate entries**: 26,124 exact duplicate rows were also removed.
+
+After cleaning, the dataset contains 779,425 rows, representing 5,878 unique customers and 36,969 invoices, with data spanning from December 1, 2009, to December 9, 2011.
+
+## Revenue patterns
+The analysis of monthly revenue reveals a clear trend and seasonality:
+- The peak revenue month was **November 2010**, with total earnings of **£1.2M**.
+- Revenue typically increases during the autumn months (September to November) in anticipation of the Christmas season.
+- The last month of data (December 2011) is partial, and thus the observed drop in revenue should not be interpreted as a declining trend.
+
+The monthly revenue figures are as follows:
+- December 2009: £683,504.01
+- November 2010: £1,166,460.02 (peak)
+- December 2011: £517,208.44 (partial)
+
+## Customers and markets
+The customer base is heavily concentrated, with the following insights:
+- The **UK** accounts for **83%** of total revenue, indicating a strong domestic market presence.
+- When excluding the UK, the top contributing countries are:
+  - EIRE: £616,570.54
+  - Netherlands: £554,038.09
+  - Germany: £425,019.71
+  - France: £348,768.96
+  - Australia: £169,283.46
+- The top 10% of customers contribute to **64%** of total revenue, while the top 20% account for **77%**.
+
+## What this means for churn
+Churn is defined as a customer who was active in the 365 days before the cutoff (September 9, 2011) but made no purchases in the 90 days following it (up to December 8, 2011). Given the concentration of revenue among a small percentage of customers, it is crucial to monitor the following groups for churn risk:
+- Customers who have not made a purchase since September 2011, especially those in the top 20% revenue bracket.
+- Customers from the UK, as they represent the majority of revenue, should be prioritized for retention strategies.
+- Attention should also be given to customers from other countries that have shown potential for growth, such as EIRE and the Netherlands, to prevent them from churning.
+
+By focusing on these segments, the store can implement targeted marketing and engagement strategies to reduce churn and maintain revenue stability."
+2026-12-08 19:03:01: task_name="cleaning_task", task="Run the clean_data tool once. It loads the raw data, removes rows with a missing Customer ID, cancelled invoices, Quantity <= 0, Price <= 0 and exact duplicates, and saves clean_data.csv. Do not compute anything yourself.
+", agent="Data Engineer
+", status="started"
+2026-12-08 19:03:24: task_name="cleaning_task", task="Run the clean_data tool once. It loads the raw data, removes rows with a missing Customer ID, cancelled invoices, Quantity <= 0, Price <= 0 and exact duplicates, and saves clean_data.csv. Do not compute anything yourself.
+", agent="Data Engineer
+", status="completed", output="The tool's summary is as follows:
+
+- Cleaned data saved to clean_data.csv.
+- Rows in: 1,067,371
+- Rows out: 779,425
+- Rows removed by each step:
+  - Missing Customer ID: removed 243,007
+  - Cancelled invoice (starts with C): removed 18,744
+  - Quantity <= 0: removed 0
+  - Price <= 0: removed 71
+  - Exact duplicate row: removed 26,124
+- Customers: 5,878
+- Invoices: 36,969
+- Dates: 2009-12-01 07:45:00 to 2011-12-09 12:50:00"
+2026-12-08 19:03:25: task_name="eda_task", task="Run the make_eda_report tool once. It builds eda_report.html from clean_data.csv. Remember that the last month (December 2011) is partial.
+", agent="EDA Analyst
+", status="started"
+2026-12-08 19:03:41: task_name="eda_task", task="Run the make_eda_report tool once. It builds eda_report.html from clean_data.csv. Remember that the last month (December 2011) is partial.
+", agent="EDA Analyst
+", status="completed", output="Here are the main findings from the exploratory data analysis report:
+
+- **Monthly Revenue**: The peak month was November 2010 with revenue of £1.2M. Revenue tends to rise every autumn (September to November) in anticipation of Christmas. Note that the last month (December 2011) is partial, so the observed drop is not indicative of a real trend.
+  
+- **Top Products**: The top product is the REGENCY CAKESTAND 3 TIER, generating £278K in revenue. It's important to note that postage and manual adjustment lines, totaling £306K, were excluded from this chart.
+
+- **Top Countries**: The UK accounts for 83% of total revenue, which overshadows the contributions from other countries.
+
+- **Top Countries Without the UK**: When excluding the UK, the export markets become more apparent, revealing the contributions from other countries.
+
+- **Revenue Concentration**: The top 10% of customers contribute to 64% of the total revenue, while the top 20% account for 77%."
+2026-12-08 19:03:41: task_name="insights_task", task="1. Run write_dataset_contract once to save dataset_contract.json (it includes the
+   churn cutoff 2011-09-09 and the 90-day window).
+2. Run read_analysis_summary once to get the real numbers. 3. Write business insights for a store manager who wants to know which customers
+   are likely to churn. Use only numbers from the tools.
+", agent="Business Analyst
+", status="started"
+2026-12-08 19:03:59: task_name="insights_task", task="1. Run write_dataset_contract once to save dataset_contract.json (it includes the
+   churn cutoff 2011-09-09 and the 90-day window).
+2. Run read_analysis_summary once to get the real numbers. 3. Write business insights for a store manager who wants to know which customers
+   are likely to churn. Use only numbers from the tools.
+", agent="Business Analyst
+", status="completed", output="# Business insights
+
+## Data quality
+The data cleaning process resulted in a significant reduction of the dataset, with a total of 287,946 rows removed from the original 1,067,371. The cleaning steps included:
+- **Missing Customer ID**: 243,007 rows were removed due to missing customer identifiers.
+- **Cancelled invoices**: 18,744 rows were eliminated as they were marked with a 'C' indicating cancellation.
+- **Price issues**: 71 rows were removed due to prices being less than or equal to zero.
+- **Exact duplicates**: 26,124 duplicate rows were identified and removed.
+
+After cleaning, the dataset contains 779,425 rows, representing 5,878 unique customers and 36,969 invoices, with data spanning from December 1, 2009, to December 9, 2011.
+
+## Revenue patterns
+The analysis of monthly revenue reveals a clear trend and seasonality:
+- The peak revenue month was **November 2010**, with total revenue reaching **£1.2 million**.
+- Revenue typically increases during the autumn months (September to November) in anticipation of the Christmas season.
+- The last month of data (December 2011) is partial, and the observed drop in revenue should not be interpreted as a declining trend.
+
+Monthly revenue figures show fluctuations, with notable highs and lows:
+- December 2009: £683,504.01
+- November 2010: £1,166,460.02
+- December 2011 (partial): £517,208.44
+
+## Customers and markets
+The customer base is concentrated primarily in the UK, which accounts for **83%** of total revenue. The top 10% of customers contribute to **64%** of the total revenue, while the top 20% account for **77%**. 
+
+When excluding the UK, the following countries emerge as significant contributors:
+- **EIRE**: £616,570.54
+- **Netherlands**: £554,038.09
+- **Germany**: £425,019.71
+- **France**: £348,768.96
+- **Australia**: £169,283.46
+
+This indicates a strong reliance on the UK market, with other countries contributing less significantly.
+
+## What this means for churn
+Churn is defined as a customer who was active in the 365 days before the cutoff date (September 9, 2011) but made no purchases in the 90 days following that date (up to December 8, 2011). 
+
+Given the concentration of revenue among a small percentage of customers, it is crucial to monitor the purchasing behavior of these key accounts closely. Customers who have not made purchases in the last 90 days should be flagged for potential churn risk. 
+
+The data suggests that proactive engagement strategies should be implemented for these customers to encourage repeat purchases and mitigate churn. Special attention should be given to the top customers, as their loss could significantly impact overall revenue."

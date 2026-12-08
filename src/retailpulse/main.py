@@ -38,6 +38,7 @@ def setup_logging() -> None:
 class RetailPulseState(BaseModel):
     cutoff_date: str = config.CUTOFF_DATE
     window_days: int = config.CHURN_WINDOW_DAYS
+    lookback_days: int = config.ACTIVE_LOOKBACK_DAYS
     status: str = "running"
     failed_check: str = ""
     errors: list[str] = []
@@ -52,6 +53,7 @@ class RetailPulseFlow(Flow[RetailPulseState]):
             result = crew.kickoff(inputs={
                 "cutoff_date": self.state.cutoff_date,
                 "window_days": self.state.window_days,
+                "lookback_days": self.state.lookback_days,
             })
             log.info("DONE %s: %s", name, str(result.raw)[:300].replace("\n", " "))
         except Exception as e:
@@ -70,8 +72,8 @@ class RetailPulseFlow(Flow[RetailPulseState]):
     @start()
     def run_data_analyst_crew(self):
         setup_logging()
-        log.info("=== RetailPulse run: cutoff %s, window %s days",
-                 self.state.cutoff_date, self.state.window_days)
+        log.info("=== RetailPulse run: cutoff %s, window %s days, population active %s days before",
+                 self.state.cutoff_date, self.state.window_days, self.state.lookback_days)
         self._kickoff("Crew 1 (Data Analyst)", DataAnalystCrew().crew())
 
     @router(run_data_analyst_crew)

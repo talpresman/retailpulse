@@ -11,7 +11,7 @@ def test_each_rule_removes_exactly_its_row(small_raw):
         "Price <= 0": 1,
         "exact duplicate row": 1,
     }
-    assert summary["rows_in"] == 12 and summary["rows_out"] == 7 == len(df)
+    assert summary["rows_in"] == 13 and summary["rows_out"] == 8 == len(df)
 
 
 def test_types_and_total_price(small_raw):

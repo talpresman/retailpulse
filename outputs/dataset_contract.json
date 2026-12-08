@@ -121,7 +121,9 @@
     "window_days": 90,
     "window_end": "2011-12-08",
     "data_end": "2011-12-09",
-    "population": "customers with at least one purchase before the cutoff",
+    "active_lookback_days": 365,
+    "active_from": "2010-09-09",
+    "population": "customers with at least one purchase with active_from <= InvoiceDate < cutoff_date",
     "features_rule": "RFM features use only transactions with InvoiceDate < cutoff_date",
     "label_rule": "churn = 1 if the customer has no purchase with cutoff_date <= InvoiceDate < window_end, otherwise 0",
     "cutoff_rule": "cutoff_date + window_days must not be after data_end"

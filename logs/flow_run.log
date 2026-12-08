@@ -8,3 +8,23 @@
 2026-12-07 23:43:22 INFO START Crew 2, phase 2 (Model Trainer + Evaluator)
 2026-12-07 23:43:33 INFO DONE Crew 2, phase 2 (Model Trainer + Evaluator): The churn model we have developed is designed to identify customers who are likely to stop using our services. It has a precision of 0.741, which means that when the model predicts a customer will churn, it is correct about 74.1% of the time. This is important because it helps us focus our efforts o
 2026-12-07 23:43:33 INFO Run finished. All outputs are in C:\Users\Owner\Downloads\retailpulse\outputs
+2026-12-08 18:50:01 INFO === RetailPulse run: cutoff 2011-09-09, window 90 days, population active 365 days before
+2026-12-08 18:50:02 INFO START Crew 1 (Data Analyst)
+2026-12-08 18:51:04 INFO DONE Crew 1 (Data Analyst): # Business insights  ## Data quality The cleaning process resulted in a significant reduction of the dataset, with a total of 287,946 rows removed from the original 1,067,371. The main reasons for removal were: - **Missing Customer ID**: 243,007 rows were eliminated due to the absence of a customer 
+2026-12-08 18:51:08 INFO CHECK PASSED (contract)
+2026-12-08 18:51:09 INFO START Crew 2, phase 1 (Feature Engineer)
+2026-12-08 18:51:16 INFO DONE Crew 2, phase 1 (Feature Engineer): The tool's summary is as follows:  - Number of customers: 4,324 - Churn rate: 49.6% - Feature columns: recency_days, frequency, monetary, tenure_days, avg_order_value, label 'churn'  Medians: - recency_days: 111.0 - frequency: 3.0 - monetary: 983.9 - tenure_days: 434.0 - avg_order_value: 286.7  Feat
+2026-12-08 18:51:17 INFO CHECK PASSED (features)
+2026-12-08 18:51:17 INFO START Crew 2, phase 2 (Model Trainer + Evaluator)
+2026-12-08 18:51:49 INFO DONE Crew 2, phase 2 (Model Trainer + Evaluator): ### Evaluation Report Summary  **Selected Model**: Random Forest was chosen as the best model for predicting customer churn because it had the highest average ROC-AUC score during cross-validation, indicating it performed better overall in distinguishing between churners and non-churners.  **Model P
+2026-12-08 18:51:49 INFO Run finished. All outputs are in C:\Users\Owner\Downloads\retailpulse\outputs
+2026-12-08 19:03:00 INFO === RetailPulse run: cutoff 2011-09-09, window 90 days, population active 365 days before
+2026-12-08 19:03:01 INFO START Crew 1 (Data Analyst)
+2026-12-08 19:03:59 INFO DONE Crew 1 (Data Analyst): # Business insights  ## Data quality The data cleaning process resulted in a significant reduction of the dataset, with a total of 287,946 rows removed from the original 1,067,371. The cleaning steps included: - **Missing Customer ID**: 243,007 rows were removed due to missing customer identifiers. 
+2026-12-08 19:04:03 INFO CHECK PASSED (contract)
+2026-12-08 19:04:03 INFO START Crew 2, phase 1 (Feature Engineer)
+2026-12-08 19:04:11 INFO DONE Crew 2, phase 1 (Feature Engineer): The tool's summary is as follows:  - Number of customers: 4,324 - Churn rate: 49.6% - Feature columns: recency_days, frequency, monetary, tenure_days, avg_order_value, label 'churn'  Medians: - recency_days: 111.0 - frequency: 3.0 - monetary: 983.9 - tenure_days: 434.0 - avg_order_value: 286.7  Feat
+2026-12-08 19:04:11 INFO CHECK PASSED (features)
+2026-12-08 19:04:12 INFO START Crew 2, phase 2 (Model Trainer + Evaluator)
+2026-12-08 19:04:43 INFO DONE Crew 2, phase 2 (Model Trainer + Evaluator): ### Evaluation Summary for the Store Manager  The selected model for predicting customer churn is **Logistic Regression**. This model was chosen because it performed nearly as well as the Random Forest model, with a very close ROC-AUC score, while being simpler and easier to interpret. The Logistic 
+2026-12-08 19:04:43 INFO Run finished. All outputs are in C:\Users\Owner\Downloads\retailpulse\outputs

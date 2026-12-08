@@ -1,10 +1,12 @@
 """Shared test data: a tiny hand-made raw table whose correct answers are known.
 
 Cutoff 2011-09-09, 90-day window until 2011-12-08, data ends 2011-12-09.
+Population: active in the 365 days before the cutoff (from 2010-09-09).
   customer 1: buys before the cutoff and again inside the window -> churn 0
   customer 2: buys before the cutoff only                        -> churn 1
   customer 3: buys only after the cutoff                         -> not in the population
   customer 4: buys before the cutoff and only after the window   -> churn 1
+  customer 5: last bought more than 365 days before the cutoff   -> not in the population
 Plus exactly one row for each cleaning rule.
 """
 import logging
@@ -22,6 +24,7 @@ os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 CUTOFF = "2011-09-09"
 WINDOW = 90
+LOOKBACK = 365
 
 
 def row(invoice, customer, date, qty=2, price=1.5, code="85123A", country="United Kingdom"):
@@ -41,6 +44,7 @@ def small_raw_rows() -> list[dict]:
         row("1005", 3.0, "2011-10-05 10:00", country="France"),
         row("1006", 4.0, "2011-08-01 10:00"),
         row("1007", 4.0, "2011-12-09 12:00"),            # after the window, last day of data
+        row("1012", 5.0, "2010-06-01 10:00"),            # long gone: outside the 365 days
     ]
     dirty = [
         row("1008", np.nan, "2011-05-01 10:00"),         # missing Customer ID

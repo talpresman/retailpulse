@@ -41,6 +41,17 @@ TEST_SIZE = 0.2
 # The data ends on 2011-12-09, so the 90-day window (until 2011-12-08) fits inside it.
 CUTOFF_DATE = "2011-09-09"
 CHURN_WINDOW_DAYS = 90
+# Population: only customers with a purchase in the 365 days before the cutoff.
+# Customers who left long ago are not "about to churn": they already left.
+ACTIVE_LOOKBACK_DAYS = 365
+
+# Models compared in stage 3, ordered from simplest to most complex.
+# The winner is chosen by cross-validated ROC-AUC on the training set only; the test
+# set is used once, for the final report. If a simpler model is within TIE_MARGIN of
+# the best CV score, it is a tie and the simpler model wins.
+MODEL_NAMES = ["LogisticRegression", "RandomForest"]
+CV_FOLDS = 5
+TIE_MARGIN = 0.01
 
 FEATURE_COLUMNS = [
     "recency_days",     # days from the last purchase to the cutoff
