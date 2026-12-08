@@ -62,6 +62,15 @@ def _test_metrics(model, X_test, y_test) -> dict:
     }
 
 
+def split(features: pd.DataFrame, feature_columns: list[str], label_column: str,
+          random_state: int, test_size: float):
+    """The one train/test split used everywhere (training, and the app to know who was unseen)."""
+    return train_test_split(
+        features[feature_columns], features[label_column],
+        test_size=test_size, stratify=features[label_column], random_state=random_state,
+    )
+
+
 def compare_models(
     features: pd.DataFrame,
     feature_columns: list[str],
@@ -73,12 +82,10 @@ def compare_models(
     tie_margin: float,
 ):
     """Train every model and pick one (see the module docstring). Returns (model, results)."""
-    X = features[feature_columns]
-    y = features[label_column]
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=test_size, stratify=y, random_state=random_state
+    X_train, X_test, y_train, y_test = split(
+        features, feature_columns, label_column, random_state, test_size
     )
-    cv = StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=random_state)
+    cv =StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=random_state)
 
     fitted, models = {}, {}
     for name in model_names:
