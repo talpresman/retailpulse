@@ -8,10 +8,19 @@ import pandas as pd
 
 
 def build_features(
-    df: pd.DataFrame, cutoff_date: str, window_days: int, id_column: str = "customer_id"
+    df: pd.DataFrame,
+    cutoff_date: str,
+    window_days: int,
+    lookback_days: int,
+    id_column: str = "customer_id",
 ) -> pd.DataFrame:
-    """One row per customer who bought before the cutoff, with RFM features and `churn`."""
+    """One row per ACTIVE customer, with RFM features and `churn`.
+
+    Active = at least one purchase in the `lookback_days` before the cutoff.
+    The features still use the customer's whole history before the cutoff.
+    """
     cutoff = pd.Timestamp(cutoff_date)
+    active_from = cutoff - pd.Timedelta(days=lookback_days)
     window_end = cutoff + pd.Timedelta(days=window_days)
     data_end = df["InvoiceDate"].max().normalize()
     if window_end > data_end:
@@ -33,6 +42,9 @@ def build_features(
         "tenure_days": (cutoff - first_purchase).dt.days,
     })
     feats["avg_order_value"] = feats["monetary"] / feats["frequency"]
+
+    # Population: drop customers whose last purchase was before the lookback window
+    feats = feats[last_purchase >= active_from]
 
     bought_in_window = feats.index.isin(in_window["Customer ID"].unique())
     feats["churn"] = (~bought_in_window).astype(int)

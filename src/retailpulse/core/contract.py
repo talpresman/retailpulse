@@ -50,10 +50,13 @@ _DTYPE_CHECKS = {
 }
 
 
-def build_contract(df: pd.DataFrame, cutoff_date: str, window_days: int) -> dict:
+def build_contract(
+    df: pd.DataFrame, cutoff_date: str, window_days: int, lookback_days: int
+) -> dict:
     """Build the contract dict from the fixed rules plus facts about the clean data."""
     cutoff = pd.Timestamp(cutoff_date)
     window_end = cutoff + pd.Timedelta(days=window_days)
+    active_from = cutoff - pd.Timedelta(days=lookback_days)
     data_end = df["InvoiceDate"].max()
     return {
         "version": CONTRACT_VERSION,
@@ -74,7 +77,12 @@ def build_contract(df: pd.DataFrame, cutoff_date: str, window_days: int) -> dict
             "window_days": int(window_days),
             "window_end": window_end.strftime("%Y-%m-%d"),
             "data_end": data_end.strftime("%Y-%m-%d"),
-            "population": "customers with at least one purchase before the cutoff",
+            "active_lookback_days": int(lookback_days),
+            "active_from": active_from.strftime("%Y-%m-%d"),
+            "population": (
+                "customers with at least one purchase with "
+                "active_from <= InvoiceDate < cutoff_date"
+            ),
             "features_rule": "RFM features use only transactions with InvoiceDate < cutoff_date",
             "label_rule": (
                 "churn = 1 if the customer has no purchase with "
@@ -96,9 +104,12 @@ def validate_contract(contract: dict) -> list[str]:
         cutoff = pd.Timestamp(churn["cutoff_date"])
         data_end = pd.Timestamp(churn["data_end"])
         window = int(churn["window_days"])
+        lookback = int(churn["active_lookback_days"])
     except (KeyError, ValueError, TypeError) as e:
         return [f"churn_definition is incomplete or invalid: {e}"]
 
+    if lookback <= 0:
+        errors.append(f"active_lookback_days is {lookback}, must be positive")
     if window < 90:
         errors.append(f"churn window is {window} days, must be at least 90")
     if cutoff + pd.Timedelta(days=window) > data_end:

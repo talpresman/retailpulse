@@ -1,18 +1,20 @@
 from retailpulse.core.cleaning import clean
 from retailpulse.core.contract import REQUIRED_KEYS, build_contract, validate_contract, validate_data
-from tests.conftest import CUTOFF, WINDOW
+from tests.conftest import CUTOFF, LOOKBACK, WINDOW
 
 
 def _clean_and_contract(small_raw):
     df, _ = clean(small_raw)
-    return df, build_contract(df, CUTOFF, WINDOW)
+    return df, build_contract(df, CUTOFF, WINDOW, LOOKBACK)
 
 
 def test_clean_data_passes(small_raw):
     df, c = _clean_and_contract(small_raw)
     assert set(REQUIRED_KEYS) <= set(c)
-    assert c["churn_definition"]["cutoff_date"] == CUTOFF
-    assert c["churn_definition"]["window_end"] == "2011-12-08"
+    churn = c["churn_definition"]
+    assert churn["cutoff_date"] == CUTOFF
+    assert churn["window_end"] == "2011-12-08"
+    assert churn["active_lookback_days"] == 365 and churn["active_from"] == "2010-09-09"
     assert validate_contract(c) == []
     assert validate_data(df, c) == []
 
@@ -34,7 +36,7 @@ def test_missing_column_is_caught(small_raw):
 
 def test_cutoff_too_late_is_caught(small_raw):
     df, _ = clean(small_raw)
-    c = build_contract(df, "2011-10-01", WINDOW)  # 90 days later is after the data ends
+    c = build_contract(df, "2011-10-01", WINDOW, LOOKBACK)  # 90 days later is after the data ends
     assert any("less than 90 days" in e for e in validate_contract(c))
 
 
@@ -42,3 +44,9 @@ def test_missing_contract_key_is_caught(small_raw):
     _, c = _clean_and_contract(small_raw)
     del c["churn_definition"]
     assert validate_contract(c) == ["contract is missing key 'churn_definition'"]
+
+
+def test_missing_lookback_is_caught(small_raw):
+    _, c = _clean_and_contract(small_raw)
+    del c["churn_definition"]["active_lookback_days"]
+    assert "incomplete" in validate_contract(c)[0]

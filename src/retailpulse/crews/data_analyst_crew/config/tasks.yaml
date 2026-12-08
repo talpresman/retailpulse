@@ -28,7 +28,8 @@ insights_task:
     "# Business insights", "## Data quality" (what cleaning removed),
     "## Revenue patterns" (trend, seasonality, partial December 2011),
     "## Customers and markets" (concentration, countries),
-    "## What this means for churn" (how churn is defined with the cutoff date and the
-    90-day window, and which customers deserve attention).
+    "## What this means for churn" (churn is a label: a customer active in the
+    {lookback_days} days before the cutoff is labeled churned if they made no purchase
+    in the {window_days} days after it; and which customers deserve attention).
   agent: business_analyst
   # output_file (outputs/insights.md) is set in data_analyst_crew.py from config.py

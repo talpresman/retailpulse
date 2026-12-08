@@ -90,7 +90,9 @@ class DatasetContractTool(BaseTool):
     def _run(self) -> str:
         try:
             df = cleaning.load_clean(config.CLEAN_DATA)
-            c = contract.build_contract(df, config.CUTOFF_DATE, config.CHURN_WINDOW_DAYS)
+            c = contract.build_contract(
+                df, config.CUTOFF_DATE, config.CHURN_WINDOW_DAYS, config.ACTIVE_LOOKBACK_DAYS
+            )
             config.CONTRACT.write_text(json.dumps(c, indent=2), encoding="utf-8")
             errors = contract.validate_contract(c) + contract.validate_data(df, c)
         except Exception as e:
@@ -100,5 +102,6 @@ class DatasetContractTool(BaseTool):
         return (
             f"Contract saved to dataset_contract.json. Cutoff {churn['cutoff_date']}, "
             f"churn window {churn['window_days']} days (until {churn['window_end']}), "
+            f"population active since {churn['active_from']}, "
             f"data ends {churn['data_end']}. {len(c['allowed_values']['Country'])} countries. {status}"
         )
