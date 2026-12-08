@@ -17,7 +17,6 @@ dependencies = [
 kickoff = "retailpulse.main:kickoff"
 run_crew = "retailpulse.main:kickoff"
 plot = "retailpulse.main:plot"
-run_with_trigger = "retailpulse.main:run_with_trigger"
 
 [build-system]
 requires = ["hatchling"]
@@ -26,3 +25,8 @@ build-backend = "hatchling.build"
 [tool.crewai]
 type = "flow"
 project_id = "f41eb617-5791-472e-8582-7a9edf4a1318"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

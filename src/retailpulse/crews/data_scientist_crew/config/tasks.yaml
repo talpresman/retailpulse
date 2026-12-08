@@ -1,0 +1,26 @@
+feature_task:
+  description: >
+    Run the build_features tool once. It uses only transactions before the cutoff
+    {cutoff_date} for the RFM features and labels a customer as churned (1) if they
+    made no purchase in the {window_days} days after the cutoff.
+  expected_output: >
+    The tool's summary: number of customers, churn rate and feature columns.
+    If the tool returned ERROR, report the error.
+  agent: feature_engineer
+
+training_task:
+  description: >
+    Run the train_model tool once to train the Logistic Regression baseline on
+    features.csv. Do not compute anything yourself.
+  expected_output: >
+    The tool's summary with ROC-AUC, F1, precision and recall on the test set.
+  agent: model_trainer
+
+evaluation_task:
+  description: >
+    Run the write_evaluation_reports tool once to save evaluation_report.md and
+    model_card.md. Then explain the results for a store manager.
+  expected_output: >
+    A short plain-language summary (5-8 sentences) of how well the model finds
+    churners, what precision and recall mean here, and its main limitation.
+  agent: model_evaluator

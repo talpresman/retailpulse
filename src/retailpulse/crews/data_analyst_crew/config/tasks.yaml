@@ -1,0 +1,34 @@
+cleaning_task:
+  description: >
+    Run the clean_data tool once. It loads the raw data, removes rows with a missing
+    Customer ID, cancelled invoices, Quantity <= 0, Price <= 0 and exact duplicates,
+    and saves clean_data.csv. Do not compute anything yourself.
+  expected_output: >
+    The tool's summary: rows in, rows out, rows removed by each step, number of
+    customers and the date range. If the tool returned ERROR, report the error.
+  agent: data_engineer
+
+eda_task:
+  description: >
+    Run the make_eda_report tool once. It builds eda_report.html from clean_data.csv.
+    Remember that the last month (December 2011) is partial.
+  expected_output: >
+    A short list of the main findings returned by the tool.
+  agent: eda_analyst
+
+insights_task:
+  description: >
+    1. Run write_dataset_contract once to save dataset_contract.json (it includes the
+       churn cutoff {cutoff_date} and the {window_days}-day window).
+    2. Run read_analysis_summary once to get the real numbers.
+    3. Write business insights for a store manager who wants to know which customers
+       are likely to churn. Use only numbers from the tools.
+  expected_output: >
+    A markdown document without code fences, with these sections:
+    "# Business insights", "## Data quality" (what cleaning removed),
+    "## Revenue patterns" (trend, seasonality, partial December 2011),
+    "## Customers and markets" (concentration, countries),
+    "## What this means for churn" (how churn is defined with the cutoff date and the
+    90-day window, and which customers deserve attention).
+  agent: business_analyst
+  # output_file (outputs/insights.md) is set in data_analyst_crew.py from config.py

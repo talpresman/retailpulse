@@ -1,0 +1,10 @@
+2026-12-07 23:42:14 INFO === RetailPulse run: cutoff 2011-09-09, window 90 days
+2026-12-07 23:42:15 INFO START Crew 1 (Data Analyst)
+2026-12-07 23:43:11 INFO DONE Crew 1 (Data Analyst): # Business insights  ## Data quality The cleaning process resulted in the removal of a total of 287,946 rows from the dataset, leaving 779,425 valid entries. The main reasons for removal included: - **Missing Customer ID**: 243,007 rows were eliminated due to the absence of a Customer ID. - **Cancel
+2026-12-07 23:43:14 INFO CHECK PASSED (contract)
+2026-12-07 23:43:14 INFO START Crew 2, phase 1 (Feature Engineer)
+2026-12-07 23:43:22 INFO DONE Crew 2, phase 1 (Feature Engineer): Features saved to features.csv: 5,278 customers active before 2011-09-09, churn rate 56.8%. Columns: recency_days, frequency, monetary, tenure_days, avg_order_value, label 'churn'. Medians: {'recency_days': 163.5, 'frequency': 3.0, 'monetary': 783.8, 'tenure_days': 472.0, 'avg_order_value': 276.9}
+2026-12-07 23:43:22 INFO CHECK PASSED (features)
+2026-12-07 23:43:22 INFO START Crew 2, phase 2 (Model Trainer + Evaluator)
+2026-12-07 23:43:33 INFO DONE Crew 2, phase 2 (Model Trainer + Evaluator): The churn model we have developed is designed to identify customers who are likely to stop using our services. It has a precision of 0.741, which means that when the model predicts a customer will churn, it is correct about 74.1% of the time. This is important because it helps us focus our efforts o
+2026-12-07 23:43:33 INFO Run finished. All outputs are in C:\Users\Owner\Downloads\retailpulse\outputs

@@ -1,0 +1,7 @@
+2026-12-07 23:43:15: task_name="feature_task", task="Run the build_features tool once. It uses only transactions before the cutoff 2011-09-09 for the RFM features and labels a customer as churned (1) if they made no purchase in the 90 days after the cutoff.
+", agent="Feature Engineer
+", status="started"
+2026-12-07 23:43:22: task_name="feature_task", task="Run the build_features tool once. It uses only transactions before the cutoff 2011-09-09 for the RFM features and labels a customer as churned (1) if they made no purchase in the 90 days after the cutoff.
+", agent="Feature Engineer
+", status="completed", output="Features saved to features.csv: 5,278 customers active before 2011-09-09, churn rate 56.8%. Columns: recency_days, frequency, monetary, tenure_days, avg_order_value, label 'churn'.
+Medians: {'recency_days': 163.5, 'frequency': 3.0, 'monetary': 783.8, 'tenure_days': 472.0, 'avg_order_value': 276.9}"
